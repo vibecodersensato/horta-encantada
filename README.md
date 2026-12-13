@@ -7,12 +7,30 @@ Jogo solo de horta em tempo real pensado para pausas curtas do dia, sem anúncio
 - **Quem joga em pausas curtas:** relaxa por poucos minutos cuidando da horta e vê o crescimento acontecer de uma visita para outra.
 - **Quem planeja a horta para lucrar mais:** escolhe as sementes certas para o tempo que vai ficar fora e expande os canteiros pelas próprias escolhas.
 
+## Funcionalidades
+
+- **Grade de canteiros e contadores:** acompanhamento da situação de cada canteiro (vazio, com sede, com água ou pronta para colher), moedas, cesto e total de colheitas por tipo.
+- **Plantio direto de 6 sementes:** compra e plantio de Rabanete, Alface, Cenoura, Tomate, Abóbora e Morango encantado diretamente em canteiros vazios.
+- **Rega e crescimento em tempo real:** rega individual ou em lote ("Regar tudo") com duração de 3 horas de água, pausa automática por sede sem morte da planta e proteção contra recuo de relógio.
+- **Mercado e expansão:** colheita para o cesto, venda do cesto por moedas e compra de novos canteiros a partir dos 4 iniciais até 16 canteiros.
+
 ## Tecnologias
 
 - HTML5, CSS3 e JavaScript (ES2023+) puros
 - Node.js 26.13.1 (`node --test`) para testes automatizados
 - `localStorage` e Service Worker (modo offline em HTTPS)
 - GitHub Pages para hospedagem estática
+
+## Estrutura do projeto
+
+```text
+app/
+├── index.html          # Interface principal (Horta e Mercado)
+├── css/                # Folha de estilos e tokens visuais
+├── js/                 # Catálogo de plantas, regras de domínio e interface
+├── assets/             # Logo, ícones, fontes locais e ilustrações SVG
+└── tests/              # Testes automatizados das regras de negócio
+```
 
 ## Como rodar
 
