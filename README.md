@@ -13,6 +13,8 @@ Jogo solo de horta em tempo real pensado para pausas curtas do dia, sem anúncio
 - **Plantio direto de 6 sementes:** compra e plantio de Rabanete, Alface, Cenoura, Tomate, Abóbora e Morango encantado diretamente em canteiros vazios.
 - **Rega e crescimento em tempo real:** rega individual ou em lote ("Regar tudo") com duração de 3 horas de água, pausa automática por sede sem morte da planta e proteção contra recuo de relógio.
 - **Mercado e expansão:** colheita para o cesto, venda do cesto por moedas e compra de novos canteiros a partir dos 4 iniciais até 16 canteiros.
+- **Resumo de ausência e instruções:** tela "Enquanto você estava fora" com o que ficou pronto ou com sede durante a ausência, além de instruções curtas na primeira visita reabríveis a qualquer momento.
+- **Som opcional e funcionamento offline:** controle de som com preferência salva (iniciando após o primeiro gesto) e continuidade completa no aparelho mesmo sem internet após o primeiro acesso.
 
 ## Tecnologias
 
@@ -27,7 +29,8 @@ Jogo solo de horta em tempo real pensado para pausas curtas do dia, sem anúncio
 app/
 ├── index.html          # Interface principal (Horta e Mercado)
 ├── css/                # Folha de estilos e tokens visuais
-├── js/                 # Catálogo de plantas, regras de domínio e interface
+├── js/                 # Catálogo de plantas, regras de domínio, persistência e interface
+├── sw.js               # Cache estático para funcionamento sem conexão
 ├── assets/             # Logo, ícones, fontes locais e ilustrações SVG
 └── tests/              # Testes automatizados das regras de negócio
 ```
