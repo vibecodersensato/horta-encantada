@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horta Encantada</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/fonts/playfair/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/poppins/fontes.css">
+  <link rel="stylesheet" href="assets/fonts/material-symbols-outlined/fontes.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="panel-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo Horta Encantada" class="brand-logo">
+        <h1 class="brand-title">Horta Encantada</h1>
+      </div>
+
+      <div class="header-status">
+        <div class="status-pill" aria-live="polite">
+          <span class="material-symbols-outlined" aria-hidden="true">monetization_on</span>
+          <span class="status-pill-label">Moedas:</span>
+          <span id="moedas-valor" class="tabular-nums">20</span>
+        </div>
+
+        <div class="status-pill" aria-live="polite">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_basket</span>
+          <span class="status-pill-label">Cesto:</span>
+          <span id="cesto-valor" class="tabular-nums">0 itens</span>
+        </div>
+
+        <button id="btn-nav-mercado" type="button" class="button-secondary">
+          <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+          <span>Mercado</span>
+        </button>
+
+        <button id="btn-nav-horta" type="button" class="button-secondary" hidden>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Voltar para a horta</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div id="aviso-feedback" class="alert-box alert-warning" role="alert" hidden>
+      <div class="alert-content">
+        <span id="aviso-icone" class="material-symbols-outlined" aria-hidden="true">info</span>
+        <span id="aviso-texto"></span>
+      </div>
+      <button id="btn-fechar-aviso" type="button" class="alert-close" aria-label="Fechar aviso">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <section id="tela-horta" aria-label="Horta">
+      <div class="horta-layout">
+        <div>
+          <div class="section-header" style="margin-bottom: var(--space-md);">
+            <h2 id="titulo-canteiros" class="section-title">Seus canteiros (4 de 16)</h2>
+            <div class="actions-row">
+              <button id="btn-regar-todas" type="button" class="button-water">
+                <span class="material-symbols-outlined" aria-hidden="true">water_drop</span>
+                <span>Regar tudo</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="grade-canteiros" class="plots-grid"></div>
+        </div>
+
+        <aside class="panel-summary" aria-label="Resumo de colheitas">
+          <h2 class="section-title">Colheitas totais</h2>
+          <ul id="lista-colheitas" class="stats-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tela-mercado" aria-label="Mercado" hidden>
+      <div class="mercado-layout">
+        <div class="mercado-col">
+          <section aria-label="Seu cesto">
+            <h2 class="section-title" style="margin-bottom: var(--space-sm);">Seu cesto</h2>
+            <div class="card-basket">
+              <ul id="lista-cesto" class="stats-list"></ul>
+              <p id="cesto-vazio-texto" class="plot-meta">
+                Seu cesto está vazio. Colha plantas prontas na horta para vender aqui.
+              </p>
+              <hr class="divider">
+              <div class="section-header">
+                <strong>Total do cesto</strong>
+                <strong id="cesto-total-moedas" class="tabular-nums">0 moedas</strong>
+              </div>
+              <button id="btn-vender-cesto" type="button" class="button-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">sell</span>
+                <span>Vender tudo</span>
+              </button>
+            </div>
+          </section>
+
+          <section aria-label="Expandir a horta">
+            <h2 class="section-title" style="margin-bottom: var(--space-sm);">Expandir a horta</h2>
+            <div id="card-expansao" class="panel-summary">
+              <div class="section-header">
+                <div>
+                  <h3 id="expansao-titulo" class="plot-name">5º canteiro (de 16)</h3>
+                  <p class="plot-meta">Mais espaço para plantar e colher.</p>
+                </div>
+                <strong id="expansao-preco" class="tabular-nums">50 moedas</strong>
+              </div>
+              <p id="expansao-aviso" class="plot-meta" hidden></p>
+              <button id="btn-comprar-canteiro" type="button" class="button-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+                <span>Comprar canteiro</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <section aria-label="Sementes disponíveis">
+          <h2 class="section-title" style="margin-bottom: var(--space-sm);">Sementes disponíveis</h2>
+          <div id="catalogo-sementes" class="seeds-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialog-sementes" class="seed-dialog" aria-labelledby="dialog-titulo">
+    <div class="dialog-header">
+      <h2 id="dialog-titulo" class="section-title">Escolher semente</h2>
+      <button id="btn-fechar-dialog" type="button" class="alert-close" aria-label="Fechar escolha de semente">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <p id="dialog-subtitulo" class="plot-meta" style="margin-bottom: var(--space-md);"></p>
+    <div id="dialog-lista-sementes" class="dialog-seeds"></div>
+  </dialog>
+
+  <script defer src="js/plantas.js"></script>
+  <script defer src="js/dominio.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

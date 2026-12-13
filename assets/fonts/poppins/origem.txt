@@ -1,0 +1,6 @@
+Família: Poppins
+Origem: Google Fonts (fonts.googleapis.com)
+Formato: woff2
+Pesos: 400,600,700
+Subconjuntos: latin-ext, latin
+Licença: OFL.txt

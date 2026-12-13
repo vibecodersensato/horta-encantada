@@ -1,0 +1,6 @@
+Família: Playfair
+Origem: Google Fonts (fonts.googleapis.com)
+Formato: woff2
+Pesos: 700
+Subconjuntos: latin-ext, latin
+Licença: OFL.txt
