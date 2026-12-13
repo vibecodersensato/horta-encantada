@@ -9,7 +9,7 @@ __MACOSX/
 Thumbs.db
 *.log
 
-# TODO(projeto): entradas específicas da stack
+# Stack: site estático (HTML, CSS e JS puros, sem entradas extras)
 
 # Local tooling, never published
 AGENTS.md
