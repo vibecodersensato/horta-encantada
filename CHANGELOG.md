@@ -4,6 +4,8 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 
 ## [Não lançado]
 
+## [1.0.0] - 2026-12-13
+
 ### Adicionado
 
 - Grade interativa da horta com 4 canteiros iniciais, contadores de moedas, cesto e colheitas por tipo.
