@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ilustração de morango encantado lilás em crescimento ou pronto para colher">
+  <title>Morango encantado</title>
+  <path d="M22 24 C22 18, 42 18, 42 24 L35 52 C34 56, 30 56, 29 52 Z" fill="#5E3882"/>
+  <path d="M22 22 L28 17 L32 21 L36 17 L42 22 L32 25 Z" fill="#265332"/>
+  <circle cx="28" cy="31" r="1.6" fill="#FAECFF"/>
+  <circle cx="36" cy="33" r="1.6" fill="#FAECFF"/>
+  <circle cx="32" cy="41" r="1.6" fill="#FAECFF"/>
+  <path d="M49 16 L51 20 L55 22 L51 24 L49 28 L47 24 L43 22 L47 20 Z" fill="#5E3882"/>
+</svg>

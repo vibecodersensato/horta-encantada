@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ilustração de alface em crescimento ou pronta para colher">
+  <title>Alface</title>
+  <circle cx="24" cy="36" r="13" fill="#3E6B48"/>
+  <circle cx="40" cy="36" r="13" fill="#265332"/>
+  <circle cx="32" cy="28" r="14" fill="#3E6B48"/>
+  <circle cx="32" cy="36" r="12" fill="#BCEFC3"/>
+  <path d="M24 36 Q32 28 40 36" fill="none" stroke="#265332" stroke-width="2" stroke-linecap="round"/>
+</svg>

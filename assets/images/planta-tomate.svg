@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ilustração de tomate em crescimento ou pronto para colher">
+  <title>Tomate</title>
+  <circle cx="32" cy="37" r="17" fill="#BA1A1A"/>
+  <path d="M32 16 L35 23 L42 21 L36 26 L38 31 L32 27 L26 31 L28 26 L22 21 L29 23 Z" fill="#265332"/>
+  <circle cx="25" cy="32" r="3" fill="#FFDAD6" opacity="0.6"/>
+</svg>

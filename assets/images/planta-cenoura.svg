@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ilustração de cenoura em crescimento ou pronta para colher">
+  <title>Cenoura</title>
+  <path d="M32 22 C26 10, 20 12, 24 22 Z" fill="#3E6B48"/>
+  <path d="M32 22 C38 10, 44 12, 40 22 Z" fill="#265332"/>
+  <path d="M22 24 C22 20, 42 20, 42 24 L34 56 C33 59, 31 59, 30 56 Z" fill="#9B4500"/>
+  <path d="M27 32 H34 M28 40 H33" stroke="#FFDBCA" stroke-width="2" stroke-linecap="round"/>
+</svg>

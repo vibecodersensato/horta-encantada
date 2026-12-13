@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ilustração de rabanete em crescimento ou pronto para colher">
+  <title>Rabanete</title>
+  <path d="M32 24 C26 12, 18 12, 22 22 C24 26, 29 27, 32 24 Z" fill="#3E6B48"/>
+  <path d="M32 24 C38 12, 46 12, 42 22 C40 26, 35 27, 32 24 Z" fill="#265332"/>
+  <circle cx="32" cy="38" r="14" fill="#BA1A1A"/>
+  <path d="M25 49 Q32 58 39 49 Q32 54 25 49 Z" fill="#FFF8F2"/>
+  <path d="M32 52 L32 59" stroke="#7A5739" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
