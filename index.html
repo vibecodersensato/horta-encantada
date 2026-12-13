@@ -31,6 +31,14 @@
           <span id="cesto-valor" class="tabular-nums">0 itens</span>
         </div>
 
+        <button id="btn-som" type="button" class="button-icon" aria-label="Desligar som" title="Som ligado">
+          <span id="som-icone" class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+        </button>
+
+        <button id="btn-instrucoes" type="button" class="button-icon" aria-label="Abrir instruções" title="Instruções">
+          <span class="material-symbols-outlined" aria-hidden="true">help_outline</span>
+        </button>
+
         <button id="btn-nav-mercado" type="button" class="button-secondary">
           <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
           <span>Mercado</span>
@@ -45,6 +53,27 @@
   </header>
 
   <main class="page-main">
+    <div id="aviso-erro-salvar" class="alert-box alert-error" role="alert" hidden>
+      <div class="alert-content">
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        <span id="aviso-erro-salvar-texto">
+          <strong>Progresso não guardado:</strong> não foi possível salvar sua última ação neste navegador.
+        </span>
+      </div>
+    </div>
+
+    <div id="aviso-instrucoes" class="alert-box alert-info" role="region" aria-label="Instruções do jogo" hidden>
+      <div class="alert-content">
+        <span class="material-symbols-outlined" aria-hidden="true">info</span>
+        <span>
+          <strong>Como jogar:</strong> escolha um canteiro vazio para plantar uma semente e depois regue para iniciar o crescimento. Cada rega dura 3 horas; se ficar com sede, a planta pausa sem morrer até você regar de novo.
+        </span>
+      </div>
+      <button id="btn-fechar-instrucoes" type="button" class="alert-close" aria-label="Fechar instruções">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
     <div id="aviso-feedback" class="alert-box alert-warning" role="alert" hidden>
       <div class="alert-content">
         <span id="aviso-icone" class="material-symbols-outlined" aria-hidden="true">info</span>
@@ -54,6 +83,40 @@
         <span class="material-symbols-outlined" aria-hidden="true">close</span>
       </button>
     </div>
+
+    <section id="tela-ausencia" aria-label="Enquanto você estava fora" hidden>
+      <div class="ausencia-container">
+        <div class="ausencia-header">
+          <span class="ausencia-subtitulo">Desde sua última visita</span>
+          <h2 class="brand-title">Enquanto você estava fora</h2>
+        </div>
+
+        <div class="ausencia-grid">
+          <section id="ausencia-prontas-bloco" aria-label="Plantas prontas para colher" hidden>
+            <div class="ausencia-grupo-titulo">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+              <h3 class="section-title">Plantas prontas para colher</h3>
+            </div>
+            <div id="ausencia-prontas-lista" class="ausencia-lista"></div>
+          </section>
+
+          <section id="ausencia-sede-bloco" aria-label="Plantas com sede" hidden>
+            <div class="ausencia-grupo-titulo">
+              <span class="material-symbols-outlined" aria-hidden="true">water_drop</span>
+              <h3 class="section-title">Plantas com sede</h3>
+            </div>
+            <div id="ausencia-sede-lista" class="ausencia-lista"></div>
+          </section>
+        </div>
+
+        <div class="ausencia-acoes">
+          <button id="btn-ir-horta-ausencia" type="button" class="button-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">yard</span>
+            <span>Ir para a horta</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
     <section id="tela-horta" aria-label="Horta">
       <div class="horta-layout">
@@ -140,6 +203,7 @@
 
   <script defer src="js/plantas.js"></script>
   <script defer src="js/dominio.js"></script>
+  <script defer src="js/storage.js"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>

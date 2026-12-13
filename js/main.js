@@ -3,22 +3,47 @@
 
   var plantasApi = window.HortaPlantas;
   var dominioApi = window.HortaDominio;
+  var storageApi = window.HortaStorage;
 
-  var estado = dominioApi.criarEstadoInicial(Date.now());
+  var agoraInicial = Date.now();
+  var resultadoCarga = storageApi.carregarEstado(obterLocalStorageSeguro(), agoraInicial);
+  var estadoAntes = resultadoCarga.estado;
+  var estado = dominioApi.avancarTempo(estadoAntes, agoraInicial);
+  var resumoInicial = resultadoCarga.carregado
+    ? dominioApi.calcularResumoAusencia(estadoAntes, estado)
+    : { houveramMudancas: false, prontas: [], comSede: [] };
+
   var canteiroSelecionado = null;
   var intervaloAtivo = null;
-  var telaAtual = 'horta';
+  var telaAtual = resumoInicial.houveramMudancas ? 'ausencia' : 'horta';
+  var audioCtx = null;
 
   var elMoedas = document.getElementById('moedas-valor');
   var elCesto = document.getElementById('cesto-valor');
+  var elBtnSom = document.getElementById('btn-som');
+  var elSomIcone = document.getElementById('som-icone');
+  var elBtnInstrucoes = document.getElementById('btn-instrucoes');
   var elBtnNavMercado = document.getElementById('btn-nav-mercado');
   var elBtnNavHorta = document.getElementById('btn-nav-horta');
+
+  var elTelaAusencia = document.getElementById('tela-ausencia');
+  var elAusenciaProntasBloco = document.getElementById('ausencia-prontas-bloco');
+  var elAusenciaProntasLista = document.getElementById('ausencia-prontas-lista');
+  var elAusenciaSedeBloco = document.getElementById('ausencia-sede-bloco');
+  var elAusenciaSedeLista = document.getElementById('ausencia-sede-lista');
+  var elBtnIrHortaAusencia = document.getElementById('btn-ir-horta-ausencia');
+
   var elTelaHorta = document.getElementById('tela-horta');
   var elTelaMercado = document.getElementById('tela-mercado');
   var elTituloCanteiros = document.getElementById('titulo-canteiros');
   var elGradeCanteiros = document.getElementById('grade-canteiros');
   var elListaColheitas = document.getElementById('lista-colheitas');
   var elBtnRegarTodas = document.getElementById('btn-regar-todas');
+
+  var elAvisoErroSalvar = document.getElementById('aviso-erro-salvar');
+  var elAvisoErroSalvarTexto = document.getElementById('aviso-erro-salvar-texto');
+  var elAvisoInstrucoes = document.getElementById('aviso-instrucoes');
+  var elBtnFecharInstrucoes = document.getElementById('btn-fechar-instrucoes');
 
   var elAviso = document.getElementById('aviso-feedback');
   var elAvisoIcone = document.getElementById('aviso-icone');
@@ -39,6 +64,69 @@
   var elExpansaoAviso = document.getElementById('expansao-aviso');
   var elBtnComprarCanteiro = document.getElementById('btn-comprar-canteiro');
   var elCatalogoSementes = document.getElementById('catalogo-sementes');
+
+  function obterLocalStorageSeguro() {
+    try {
+      return window.localStorage;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function salvarProgresso() {
+    var res = storageApi.salvarEstado(obterLocalStorageSeguro(), estado);
+    if (!res.ok) {
+      elAvisoErroSalvarTexto.textContent = res.erro;
+      elAvisoErroSalvar.hidden = false;
+    } else {
+      elAvisoErroSalvar.hidden = true;
+    }
+  }
+
+  function garantirContextoAudio() {
+    if (!estado.somLigado) return null;
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+
+    if (!audioCtx) {
+      audioCtx = new Ctx();
+    }
+    if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+      audioCtx.resume().catch(function () {});
+    }
+    return audioCtx;
+  }
+
+  function tocarSom(tipo) {
+    if (!estado.somLigado) return;
+    var ctx = garantirContextoAudio();
+    if (!ctx) return;
+
+    try {
+      var agora = ctx.currentTime;
+      var osc = ctx.createOscillator();
+      var ganho = ctx.createGain();
+      var freq = 440;
+
+      if (tipo === 'plantar') freq = 392;
+      else if (tipo === 'regar') freq = 523.25;
+      else if (tipo === 'colher') freq = 659.25;
+      else if (tipo === 'vender') freq = 783.99;
+      else if (tipo === 'som') freq = 587.33;
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, agora);
+      ganho.gain.setValueAtTime(0.06, agora);
+      ganho.gain.exponentialRampToValueAtTime(0.001, agora + 0.16);
+
+      osc.connect(ganho);
+      ganho.connect(ctx.destination);
+      osc.start(agora);
+      osc.stop(agora + 0.17);
+    } catch (e) {
+      // Silencioso caso o navegador bloqueie áudio
+    }
+  }
 
   function formatarDuracao(ms) {
     var totalSegundos = Math.max(0, Math.ceil(ms / 1000));
@@ -78,10 +166,11 @@
 
   function abrirTela(nome) {
     telaAtual = nome;
+    elTelaAusencia.hidden = nome !== 'ausencia';
     elTelaHorta.hidden = nome !== 'horta';
     elTelaMercado.hidden = nome !== 'mercado';
-    elBtnNavMercado.hidden = nome === 'mercado';
-    elBtnNavHorta.hidden = nome === 'horta';
+    elBtnNavMercado.hidden = nome === 'mercado' || nome === 'ausencia';
+    elBtnNavHorta.hidden = nome !== 'mercado';
     renderizar();
   }
 
@@ -131,6 +220,8 @@
             return;
           }
           estado = res.estado;
+          tocarSom('plantar');
+          salvarProgresso();
           limparAviso();
           elDialogSementes.close();
           renderizar();
@@ -151,6 +242,48 @@
     elMoedas.textContent = String(estado.moedas);
     var totalCesto = contarItensCesto();
     elCesto.textContent = totalCesto === 1 ? '1 item' : totalCesto + ' itens';
+
+    elSomIcone.textContent = estado.somLigado ? 'volume_up' : 'volume_off';
+    elBtnSom.setAttribute('aria-label', estado.somLigado ? 'Desligar som' : 'Ligar som');
+    elBtnSom.title = estado.somLigado ? 'Som ligado' : 'Som desligado';
+  }
+
+  function renderizarAusencia() {
+    elAusenciaProntasLista.innerHTML = '';
+    elAusenciaSedeLista.innerHTML = '';
+
+    elAusenciaProntasBloco.hidden = resumoInicial.prontas.length === 0;
+    elAusenciaSedeBloco.hidden = resumoInicial.comSede.length === 0;
+
+    for (var i = 0; i < resumoInicial.prontas.length; i++) {
+      var itemPronta = resumoInicial.prontas[i];
+      var plantaPronta = plantasApi.obterPlanta(itemPronta.plantaId);
+      var cardPronta = document.createElement('article');
+      cardPronta.className = 'ausencia-card ausencia-card-pronta';
+      cardPronta.innerHTML =
+        '<img src="' + plantaPronta.imagem + '" alt="' + plantaPronta.textoAlternativo + '" class="plot-image">' +
+        '<div>' +
+          '<h4 class="plot-name">' + plantaPronta.nome + '</h4>' +
+          '<p class="plot-meta">Canteiro ' + (itemPronta.indice + 1) + ' · Pronta para colher</p>' +
+        '</div>';
+      elAusenciaProntasLista.appendChild(cardPronta);
+    }
+
+    for (var j = 0; j < resumoInicial.comSede.length; j++) {
+      var itemSede = resumoInicial.comSede[j];
+      var plantaSede = plantasApi.obterPlanta(itemSede.plantaId);
+      var cardSede = document.createElement('article');
+      cardSede.className = 'ausencia-card ausencia-card-sede';
+      cardSede.innerHTML =
+        '<img src="' + plantaSede.imagem + '" alt="' + plantaSede.textoAlternativo + '" class="plot-image">' +
+        '<div>' +
+          '<h4 class="plot-name">' + plantaSede.nome + '</h4>' +
+          '<p class="plot-meta">Canteiro ' + (itemSede.indice + 1) + ' · Pausada até regar</p>' +
+        '</div>';
+      elAusenciaSedeLista.appendChild(cardSede);
+    }
+
+    gerenciarTemporizador(false);
   }
 
   function renderizarHorta(agora) {
@@ -272,6 +405,8 @@
               return;
             }
             estado = res.estado;
+            tocarSom('colher');
+            salvarProgresso();
             limparAviso();
             renderizar();
           });
@@ -284,6 +419,8 @@
               return;
             }
             estado = res.estado;
+            tocarSom('regar');
+            salvarProgresso();
             limparAviso();
             renderizar();
           });
@@ -406,10 +543,26 @@
     estado = dominioApi.avancarTempo(estado, agora);
     renderizarCabecalho();
 
-    if (telaAtual === 'horta') {
+    if (telaAtual === 'ausencia') {
+      renderizarAusencia();
+    } else if (telaAtual === 'horta') {
       renderizarHorta(agora);
     } else {
       renderizarMercado();
+    }
+  }
+
+  function registrarServiceWorkerCondicional() {
+    var protocolo = window.location.protocol;
+    var host = window.location.hostname;
+    var seguro = protocolo === 'https:' || host === 'localhost' || host === '127.0.0.1';
+
+    if (seguro && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function () {
+        if (typeof console !== 'undefined' && console.warn) {
+          console.warn('Não foi possível registrar o modo offline.');
+        }
+      });
     }
   }
 
@@ -421,12 +574,39 @@
     abrirTela('horta');
   });
 
+  elBtnIrHortaAusencia.addEventListener('click', function () {
+    abrirTela('horta');
+  });
+
+  elBtnSom.addEventListener('click', function () {
+    estado.somLigado = !estado.somLigado;
+    if (estado.somLigado) {
+      tocarSom('som');
+    }
+    salvarProgresso();
+    renderizarCabecalho();
+  });
+
+  elBtnInstrucoes.addEventListener('click', function () {
+    elAvisoInstrucoes.hidden = !elAvisoInstrucoes.hidden;
+  });
+
+  elBtnFecharInstrucoes.addEventListener('click', function () {
+    elAvisoInstrucoes.hidden = true;
+    if (!estado.instrucoesVistas) {
+      estado.instrucoesVistas = true;
+      salvarProgresso();
+    }
+  });
+
   elBtnRegarTodas.addEventListener('click', function () {
     var res = dominioApi.regarTodas(estado, Date.now());
     estado = res.estado;
     if (res.regadas === 0) {
       mostrarAviso('Nenhuma planta em crescimento precisava de rega agora.', 'info');
     } else {
+      tocarSom('regar');
+      salvarProgresso();
       limparAviso();
     }
     renderizar();
@@ -439,6 +619,8 @@
       return;
     }
     estado = res.estado;
+    tocarSom('vender');
+    salvarProgresso();
     mostrarAviso('Cesto vendido! Você ganhou ' + res.ganho + ' moedas.', 'info');
     renderizar();
   });
@@ -450,6 +632,8 @@
       return;
     }
     estado = res.estado;
+    tocarSom('vender');
+    salvarProgresso();
     mostrarAviso('Novo canteiro adicionado à horta!', 'info');
     renderizar();
   });
@@ -459,5 +643,22 @@
     elDialogSementes.close();
   });
 
-  renderizar();
+  window.addEventListener('pagehide', function () {
+    estado = dominioApi.avancarTempo(estado, Date.now());
+    salvarProgresso();
+  });
+
+  // Inicialização
+  if (resultadoCarga.erro) {
+    elAvisoErroSalvar.hidden = false;
+  }
+  if (!estado.instrucoesVistas) {
+    elAvisoInstrucoes.hidden = false;
+  }
+  if (resultadoCarga.carregado) {
+    salvarProgresso();
+  }
+
+  registrarServiceWorkerCondicional();
+  abrirTela(telaAtual);
 })();
