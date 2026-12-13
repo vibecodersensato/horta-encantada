@@ -208,3 +208,38 @@ test('expansão da horta cobra 50 pelo 5º, 100 pelo 6º até limite de 16 cante
   assert.equal(extra.ok, false);
   assert.equal(extra.estado.canteiros.length, 16);
 });
+
+test('resumo de ausência detecta plantas que ficaram prontas ou com sede e ignora as já paradas', function () {
+  var h8 = Date.UTC(2026, 0, 1, 8, 0, 0);
+  var h11 = Date.UTC(2026, 0, 1, 11, 0, 0);
+
+  var estado = dominio.criarEstadoInicial(h8);
+  assert.equal(estado.somLigado, true);
+  assert.equal(estado.instrucoesVistas, false);
+  assert.equal(estado.versaoEsquema, 1);
+
+  estado.moedas = 100;
+  // Canteiro 0: rabanete (5 min) regado -> ficará pronto
+  estado = dominio.plantarSemente(estado, 0, 'rabanete', h8).estado;
+  estado = dominio.regarCanteiro(estado, 0, h8).estado;
+
+  // Canteiro 1: abóbora (6h) regada -> ficará com sede após 3h
+  estado = dominio.plantarSemente(estado, 1, 'abobora', h8).estado;
+  estado = dominio.regarCanteiro(estado, 1, h8).estado;
+
+  // Canteiro 2: cenoura plantada seca -> já estava com sede, não entra como novidade
+  estado = dominio.plantarSemente(estado, 2, 'cenoura', h8).estado;
+
+  var atualizado = dominio.avancarTempo(estado, h11);
+  var resumo = dominio.calcularResumoAusencia(estado, atualizado);
+
+  assert.equal(resumo.houveramMudancas, true);
+  assert.equal(resumo.prontas.length, 1);
+  assert.equal(resumo.prontas[0].plantaId, 'rabanete');
+  assert.equal(resumo.comSede.length, 1);
+  assert.equal(resumo.comSede[0].plantaId, 'abobora');
+
+  // Se reabrir logo depois sem mudanças, houveramMudancas = false
+  var resumoSemMudanca = dominio.calcularResumoAusencia(atualizado, atualizado);
+  assert.equal(resumoSemMudanca.houveramMudancas, false);
+});

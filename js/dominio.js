@@ -26,6 +26,9 @@
       cesto: Object.assign({}, estado.cesto),
       colheitasPorTipo: Object.assign({}, estado.colheitasPorTipo),
       ultimoHorarioVisto: estado.ultimoHorarioVisto,
+      somLigado: estado.somLigado !== false,
+      instrucoesVistas: Boolean(estado.instrucoesVistas),
+      versaoEsquema: estado.versaoEsquema || 1,
     };
   }
 
@@ -52,6 +55,9 @@
       cesto: {},
       colheitasPorTipo: colheitasPorTipo,
       ultimoHorarioVisto: agora,
+      somLigado: true,
+      instrucoesVistas: false,
+      versaoEsquema: 1,
     };
   }
 
@@ -327,6 +333,53 @@
     return { ok: true, estado: proximo, preco: preco };
   }
 
+  function calcularResumoAusencia(estadoAnterior, estadoAtualizado) {
+    var prontas = [];
+    var comSede = [];
+
+    if (!estadoAnterior || !estadoAtualizado) {
+      return { houveramMudancas: false, prontas: prontas, comSede: comSede };
+    }
+
+    for (var i = 0; i < estadoAtualizado.canteiros.length; i++) {
+      var depois = estadoAtualizado.canteiros[i];
+      var antes = estadoAnterior.canteiros[i];
+      if (!depois || !depois.plantaId || !antes || !antes.plantaId) continue;
+
+      var planta = plantasApi.obterPlanta(depois.plantaId);
+      if (!planta) continue;
+
+      var estavaProntaAntes = antes.tempoCrescidoMs >= planta.tempoCrescimentoMs;
+      var estaProntaDepois = depois.tempoCrescidoMs >= planta.tempoCrescimentoMs;
+
+      if (!estavaProntaAntes && estaProntaDepois) {
+        prontas.push({
+          indice: depois.indice,
+          plantaId: planta.id,
+          nome: planta.nome,
+        });
+        continue;
+      }
+
+      var tinhaAguaAntes = antes.ultimaRegaTimestamp !== null && !estavaProntaAntes;
+      var ficouComSedeDepois = !estaProntaDepois && depois.ultimaRegaTimestamp === null;
+
+      if (tinhaAguaAntes && ficouComSedeDepois) {
+        comSede.push({
+          indice: depois.indice,
+          plantaId: planta.id,
+          nome: planta.nome,
+        });
+      }
+    }
+
+    return {
+      houveramMudancas: prontas.length > 0 || comSede.length > 0,
+      prontas: prontas,
+      comSede: comSede,
+    };
+  }
+
   var api = {
     DURACAO_REGA_MS: DURACAO_REGA_MS,
     CANTEIROS_INICIAIS: CANTEIROS_INICIAIS,
@@ -336,6 +389,7 @@
     criarEstadoInicial: criarEstadoInicial,
     avancarTempo: avancarTempo,
     calcularSituacaoCanteiro: calcularSituacaoCanteiro,
+    calcularResumoAusencia: calcularResumoAusencia,
     plantarSemente: plantarSemente,
     regarCanteiro: regarCanteiro,
     regarTodas: regarTodas,
