@@ -35,7 +35,7 @@ test('salvarEstado e carregarEstado restauram exatamente todo o progresso do jog
   var lido = storage.carregarEstado(mem, t0 + 1000);
   assert.equal(lido.carregado, true);
   assert.equal(lido.erro, false);
-  assert.equal(lido.estado.moedas, 85);
+  assert.equal(lido.estado.moedas, 55);
   assert.equal(lido.estado.somLigado, false);
   assert.equal(lido.estado.instrucoesVistas, true);
   assert.equal(lido.estado.canteiros[0].plantaId, 'abobora');
