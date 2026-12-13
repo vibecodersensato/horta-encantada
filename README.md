@@ -1,8 +1,12 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Logo Horta Encantada" width="160">
+</p>
+
 # Horta Encantada
 
-Jogo solo de horta em tempo real pensado para pausas curtas do dia, sem anúncios, sem cadastro e sem compras para acelerar o crescimento. Cuide dos canteiros no seu ritmo e acompanhe o progresso entre uma visita e outra, mesmo sem conexão.
-
 **Jogar online:** [https://vibecodersensato.github.io/horta-encantada/](https://vibecodersensato.github.io/horta-encantada/)
+
+Jogo solo de horta em tempo real pensado para pausas curtas do dia, sem anúncios, sem cadastro e sem compras para acelerar o crescimento. Cuide dos canteiros no seu ritmo e acompanhe o progresso entre uma visita e outra, mesmo sem conexão.
 
 ## Para quem é
 
