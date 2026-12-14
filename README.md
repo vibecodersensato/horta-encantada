@@ -57,7 +57,7 @@ app/
 
 ## Versão atual
 
-1.0.0. O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
+1.0.1. O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 
 ## Este projeto foi criado com Urdume
 

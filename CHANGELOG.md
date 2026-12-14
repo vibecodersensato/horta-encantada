@@ -4,6 +4,12 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 
 ## [Não lançado]
 
+## [1.0.1] - 2026-12-13
+
+### Alterado
+
+- Adicionados a logo e o link público para jogar online no início do README.
+
 ## [1.0.0] - 2026-12-13
 
 ### Adicionado
